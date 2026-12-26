@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="CS Unisex Salon & Tattoos Studio - beauty, grooming, hairstyling, makeup and custom tattoo art. Request your appointment today.">
+    <title>CS Unisex Salon &amp; Tattoos Studio | Style, Identity &amp; Confidence</title>
+
+    <!-- Elegant typography from Google Fonts (system fallbacks are set in CSS) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+</head>
+<body>
+
+    <!-- ================= NAVIGATION BAR ================= -->
+    <header class="site-header" id="site-header">
+        <div class="container nav-inner">
+            <a href="#home" class="brand" aria-label="CS Unisex Salon and Tattoos Studio - Home">
+                <span class="brand-monogram">CS</span>
+                <span class="brand-text">
+                    <span class="brand-name">CS UNISEX SALON</span>
+                    <span class="brand-sub">&amp; TATTOOS STUDIO</span>
+                </span>
+            </a>
+
+            <button class="nav-toggle" id="nav-toggle" type="button"
+                    aria-label="Open navigation menu" aria-expanded="false" aria-controls="nav-links">
+                <span></span><span></span><span></span>
+            </button>
+
+            <nav class="nav-links" id="nav-links" aria-label="Main navigation">
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="#about" class="nav-link">About Us</a>
+                <a href="#services" class="nav-link">Our Services</a>
+                <a href="#booking" class="nav-link">Booking</a>
+                <a href="#contact" class="nav-link nav-link-cta">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- ================= SECTION 1: HOME ================= -->
+        <section id="home" class="hero" aria-label="Home">
+            <div class="hero-background" role="img" aria-label="Elegant salon interior with styling stations"></div>
+            <div class="hero-overlay"></div>
+            <div class="container hero-content">
+                <p class="hero-eyebrow reveal">CS UNISEX SALON &amp; TATTOOS STUDIO</p>
+                <h1 class="hero-title reveal">
+                    Your Style. Your Identity.<br>
+                    <em>Your Confidence.</em>
+                </h1>
+                <p class="hero-description reveal">
+                    A refined unisex salon and tattoo studio where expert hairstyling,
+                    beauty rituals and custom body art come together to express who you are.
+                </p>
+                <div class="hero-actions reveal">
+                    <a href="#services" class="btn btn-gold">Explore Services</a>
+                    <a href="#booking" class="btn btn-outline">Book Appointment</a>
+                </div>
+            </div>
+            <a href="#about" class="hero-scroll" aria-label="Scroll to About Us">
+                <span>SCROLL</span><span class="hero-scroll-line"></span>
+            </a>
+        </section>
+
+        <!-- ================= SECTION 2: ABOUT US ================= -->
+        <section id="about" class="section about-section">
+            <div class="container about-grid">
+                <div class="about-copy reveal">
+                    <p class="section-eyebrow">About Us</p>
+                    <h2 class="section-title">Where Beauty Meets<br><em>Self-Expression</em></h2>
+                    <span class="gold-divider" aria-hidden="true"></span>
+                    <p class="about-lead">
+                        CS Unisex Salon &amp; Tattoos Studio is a space designed for everyone
+                        who believes great style is personal.
+                    </p>
+                    <p class="about-text">
+                        From precision haircuts and restorative hair treatments to radiant
+                        makeup, skincare and one-of-a-kind tattoo art, our studio blends
+                        thoughtful grooming with creative expression. Every visit is tailored
+                        to your personality, your comfort and your confidence.
+                    </p>
+                    <div class="about-signature">
+                        <span class="about-signature-mark">CS</span>
+                        <span>Crafted for your individual style</span>
+                    </div>
+                </div>
+
+                <div class="about-visual reveal">
+                    <div class="about-image-frame">
+                        <img src="{{ url_for('static', filename='images/about.jpg') }}"
+                             alt="Hairstylist styling a client's hair inside the salon"
+                             width="1100" height="1300" loading="lazy">
+                    </div>
+                    <div class="about-corner" aria-hidden="true"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SECTION 3: OUR SERVICES ================= -->
+        <section id="services" class="section services-section">
+            <div class="container">
+                <div class="section-heading centered reveal">
+                    <p class="section-eyebrow">Our Services</p>
+                    <h2 class="section-title">Crafted for <em>Your Look</em></h2>
+                    <span class="gold-divider" aria-hidden="true"></span>
+                    <p class="section-subtitle">
+                        Explore our signature salon and tattoo services. Every service is
+                        personalised to you.
+                    </p>
+                </div>
+
+                {# Card details live here so each card stays easy to edit #}
+                {% set service_cards = [
+                    {
+                        "title": "Haircuts and Styling",
+                        "image": "service-haircuts.jpg",
+                        "alt": "Stylist creating a modern haircut in a salon",
+                        "description": "Precision cuts, trend-led styling and finishing touches shaped to suit your face and lifestyle."
+                    },
+                    {
+                        "title": "Hair Spa and Treatments",
+                        "image": "service-hair-spa.jpg",
+                        "alt": "Relaxing hair spa treatment at a salon",
+                        "description": "Nourishing rituals that restore softness, strength and shine to tired or damaged hair."
+                    },
+                    {
+                        "title": "Hair Colouring",
+                        "image": "service-hair-colouring.jpg",
+                        "alt": "Professional hair colouring session",
+                        "description": "Rich, dimensional colour and subtle highlights crafted for a natural, luminous result."
+                    },
+                    {
+                        "title": "Bridal and Party Makeup",
+                        "image": "service-makeup.jpg",
+                        "alt": "Makeup artist applying makeup for a special occasion",
+                        "description": "Flawless, long-lasting makeup that enhances your features for weddings and celebrations."
+                    },
+                    {
+                        "title": "Facial and Skincare",
+                        "image": "service-facial.jpg",
+                        "alt": "Facial skincare treatment in a calm spa setting",
+                        "description": "Gentle facials and skin rituals to refresh, hydrate and bring out a healthy glow."
+                    },
+                    {
+                        "title": "Manicure and Pedicure",
+                        "image": "service-nails.jpg",
+                        "alt": "Detailed manicure and nail care",
+                        "description": "Clean, polished nail care and elegant finishes for hands and feet."
+                    },
+                    {
+                        "title": "Men's Grooming",
+                        "image": "service-grooming.jpg",
+                        "alt": "Barber grooming a client's hair and beard",
+                        "description": "Sharp haircuts, beard shaping and classic grooming with attention to every detail."
+                    },
+                    {
+                        "title": "Tattoo Designing and Custom Tattoo Art",
+                        "image": "service-tattoo.jpg",
+                        "alt": "Tattoo artist creating custom tattoo artwork on an arm",
+                        "description": "Original, thoughtfully designed tattoos tailored to your story, placement and style."
+                    }
+                ] %}
+
+                <div class="services-grid">
+                    {% for card in service_cards %}
+                    <article class="service-card reveal">
+                        <div class="service-image">
+                            <img src="{{ url_for('static', filename='images/' ~ card.image) }}"
+                                 alt="{{ card.alt }}" width="900" height="700" loading="lazy">
+                            <span class="service-number">0{{ loop.index }}</span>
+                        </div>
+                        <div class="service-body">
+                            <h3 class="service-title">{{ card.title }}</h3>
+                            <p class="service-description">{{ card.description }}</p>
+                            <div class="service-footer">
+                                <span class="service-price">Contact for pricing</span>
+                                <button type="button" class="service-book"
+                                        data-service="{{ card.title }}"
+                                        aria-label="Request an appointment for {{ card.title }}">
+                                    Book &rarr;
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                    {% endfor %}
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SECTION 4: APPOINTMENT BOOKING ================= -->
+        <section id="booking" class="section booking-section">
+            <div class="container booking-grid">
+                <div class="booking-intro reveal">
+                    <p class="section-eyebrow">Appointment Booking</p>
+                    <h2 class="section-title">Request Your<br><em>Appointment</em></h2>
+                    <span class="gold-divider" aria-hidden="true"></span>
+                    <p class="booking-text">
+                        Share your preferred service, date and time. We will review your
+                        request and get in touch to confirm availability.
+                    </p>
+                    <p class="booking-note">
+                        <strong>Note:</strong> Submitting this form sends an appointment
+                        <em>request</em>, not a confirmed booking.
+                    </p>
+                    <ul class="booking-points">
+                        <li><span>01</span> Choose your service and preferred slot</li>
+                        <li><span>02</span> Send us your contact details</li>
+                        <li><span>03</span> We will contact you to confirm</li>
+                    </ul>
+                </div>
+
+                <div class="booking-form-card reveal">
+                    <!-- novalidate lets script.js show our own clear validation messages -->
+                    <form id="appointment-form" novalidate>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="customer_name">Customer Name <span aria-hidden="true">*</span></label>
+                                <input type="text" id="customer_name" name="customer_name"
+                                       placeholder="Your full name" autocomplete="name" required>
+                                <small class="field-error" data-error-for="customer_name"></small>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Phone Number <span aria-hidden="true">*</span></label>
+                                <input type="tel" id="phone" name="phone"
+                                       placeholder="e.g. +91 98765 43210" autocomplete="tel" required>
+                                <small class="field-error" data-error-for="phone"></small>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="email">Email Address <span aria-hidden="true">*</span></label>
+                                <input type="email" id="email" name="email"
+                                       placeholder="you@example.com" autocomplete="email" required>
+                                <small class="field-error" data-error-for="email"></small>
+                            </div>
+                            <div class="form-group">
+                                <label for="service">Select Service <span aria-hidden="true">*</span></label>
+                                <select id="service" name="service" required>
+                                    <option value="">Choose a service</option>
+                                    {% for item in services %}
+                                    <option value="{{ item }}">{{ item }}</option>
+                                    {% endfor %}
+                                </select>
+                                <small class="field-error" data-error-for="service"></small>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="preferred_date">Preferred Date <span aria-hidden="true">*</span></label>
+                                <input type="date" id="preferred_date" name="preferred_date" required>
+                                <small class="field-error" data-error-for="preferred_date"></small>
+                            </div>
+                            <div class="form-group">
+                                <label for="preferred_time">Preferred Time <span aria-hidden="true">*</span></label>
+                                <input type="time" id="preferred_time" name="preferred_time" required>
+                                <small class="field-error" data-error-for="preferred_time"></small>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message">Additional Message <span class="optional">(optional)</span></label>
+                            <textarea id="message" name="message" rows="3"
+                                      placeholder="Tell us about your style idea, reference or any questions..."></textarea>
+                            <small class="field-error" data-error-for="message"></small>
+                        </div>
+
+                        <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
+
+                        <button type="submit" class="btn btn-gold btn-submit" id="submit-button">
+                            <span class="button-label">Send Appointment Request</span>
+                            <span class="button-spinner" aria-hidden="true"></span>
+                        </button>
+                        <p class="form-fineprint">Fields marked * are required. We never share your details.</p>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SECTION 5: CONTACT US ================= -->
+        <section id="contact" class="section contact-section">
+            <div class="container">
+                <div class="section-heading centered reveal">
+                    <p class="section-eyebrow">Contact Us</p>
+                    <h2 class="section-title">Visit &amp; <em>Connect</em></h2>
+                    <span class="gold-divider" aria-hidden="true"></span>
+                </div>
+
+                <div class="contact-grid">
+                    <div class="contact-details reveal">
+                        <h3 class="contact-business">CS UNISEX SALON &amp; TATTOOS STUDIO</h3>
+                        <p class="contact-intro">We would love to welcome you to the studio.</p>
+
+                        <ul class="contact-list">
+                            <li>
+                                <span class="contact-label">Address</span>
+                                <span class="contact-value">13, [Complete address to be added]</span>
+                            </li>
+                            <li>
+                                <span class="contact-label">Phone</span>
+                                <span class="contact-value contact-placeholder">[Phone number to be added]</span>
+                            </li>
+                            <li>
+                                <span class="contact-label">Email</span>
+                                <span class="contact-value contact-placeholder">[Email address to be added]</span>
+                            </li>
+                            <li>
+                                <span class="contact-label">Instagram</span>
+                                <a href="#" class="contact-value contact-placeholder" data-placeholder
+                                   aria-label="Instagram link placeholder - add your profile URL here"
+                                   onclick="return false;">[Instagram link to be added]</a>
+                            </li>
+                            <li>
+                                <span class="contact-label">Opening Hours</span>
+                                <span class="contact-value contact-placeholder">[Opening hours to be added]</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Replace this placeholder block with a Google Maps <iframe> embed when ready -->
+                    <div class="map-placeholder reveal" aria-label="Google Maps embed placeholder">
+                        <div class="map-placeholder-inner">
+                            <span class="map-pin" aria-hidden="true">&#9678;</span>
+                            <h3>Google Maps Embed Placeholder</h3>
+                            <p>Add your Google Maps <code>&lt;iframe&gt;</code> embed code here<br>once your studio location link is ready.</p>
+                            <span class="map-address">13, [Complete address to be added]</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p class="footer-brand">CS UNISEX SALON &amp; TATTOOS STUDIO</p>
+            <p class="footer-tagline">Your Style. Your Identity. Your Confidence.</p>
+            <p class="footer-copy">&copy; <span id="current-year">2026</span> CS Unisex Salon &amp; Tattoos Studio. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Back to top button -->
+    <button type="button" id="back-to-top" class="back-to-top" aria-label="Back to top">&uarr;</button>
+
+</body>
+</html>
